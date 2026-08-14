@@ -1,0 +1,2300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happiness Handmade</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f7f8fc;
+    color:#333;
+}
+
+/* ================= HEADER ================= */
+
+header{
+    background:linear-gradient(
+        90deg,
+        #ff6b6b,
+        #ff9f43,
+        #feca57,
+        #48dbfb,
+        #1dd1a1
+    );
+
+    padding:15px 4%;
+
+    display:flex;
+    align-items:center;
+    gap:20px;
+
+    position:sticky;
+    top:0;
+
+    z-index:100;
+}
+
+.logo{
+    color:white;
+    font-size:24px;
+    font-weight:bold;
+    white-space:nowrap;
+}
+
+.search-box{
+    flex:1;
+    display:flex;
+    max-width:550px;
+}
+
+.search-box input{
+    width:100%;
+    padding:12px;
+    border:none;
+    outline:none;
+    border-radius:8px 0 0 8px;
+}
+
+.search-box button{
+    padding:12px 18px;
+    border:none;
+    background:#222;
+    color:white;
+    border-radius:0 8px 8px 0;
+    cursor:pointer;
+}
+
+.nav{
+    margin-left:auto;
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.nav button{
+    border:none;
+    padding:10px 13px;
+    border-radius:8px;
+    cursor:pointer;
+    background:white;
+}
+
+/* ================= PROFILE ================= */
+
+.profile-container{
+    display:none;
+    position:relative;
+}
+
+.profile-circle{
+    width:45px;
+    height:45px;
+
+    border-radius:50%;
+
+    background:white;
+    color:#ff6b6b;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:20px;
+    font-weight:bold;
+
+    cursor:pointer;
+
+    border:3px solid white;
+
+    box-shadow:0 3px 10px rgba(0,0,0,.2);
+}
+
+.profile-menu{
+    position:absolute;
+
+    right:0;
+    top:55px;
+
+    width:290px;
+
+    background:white;
+
+    border-radius:15px;
+
+    padding:18px;
+
+    box-shadow:0 8px 30px rgba(0,0,0,.25);
+
+    display:none;
+}
+
+.profile-menu.show{
+    display:block;
+}
+
+.profile-header{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    padding-bottom:15px;
+
+    border-bottom:1px solid #ddd;
+}
+
+.profile-big-circle{
+    width:55px;
+    height:55px;
+
+    border-radius:50%;
+
+    background:linear-gradient(
+        135deg,
+        #ff6b6b,
+        #48dbfb,
+        #1dd1a1
+    );
+
+    color:white;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:24px;
+    font-weight:bold;
+}
+
+.profile-name{
+    font-size:18px;
+    font-weight:bold;
+}
+
+.profile-email{
+    font-size:13px;
+    color:#777;
+    margin-top:4px;
+}
+
+.profile-item{
+    padding:13px 8px;
+    margin-top:5px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.profile-item:hover{
+    background:#f1f2f6;
+}
+
+.logout{
+    color:#e74c3c;
+}
+
+/* ================= PAGE ================= */
+
+.page{
+    display:none;
+    padding:35px 5%;
+}
+
+.active{
+    display:block;
+}
+
+/* ================= AUTH ================= */
+
+.auth{
+    max-width:420px;
+
+    margin:60px auto;
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:15px;
+
+    box-shadow:0 5px 25px #ddd;
+}
+
+.auth h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.auth input{
+    width:100%;
+
+    padding:12px;
+
+    margin:8px 0;
+
+    border:1px solid #ccc;
+
+    border-radius:7px;
+
+    outline:none;
+}
+
+.error{
+    color:red;
+    font-size:14px;
+}
+
+/* ================= BUTTON ================= */
+
+.main-btn{
+    width:100%;
+
+    padding:12px;
+
+    border:none;
+
+    border-radius:8px;
+
+    color:white;
+
+    background:linear-gradient(
+        90deg,
+        #ff6b6b,
+        #48dbfb,
+        #1dd1a1
+    );
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    margin-top:10px;
+}
+
+.back-btn{
+    padding:10px 18px;
+
+    border:none;
+
+    background:#555;
+
+    color:white;
+
+    border-radius:7px;
+
+    cursor:pointer;
+
+    margin-bottom:20px;
+}
+
+/* ================= CATEGORY ================= */
+
+.categories{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin:25px 0;
+}
+
+.categories button{
+    padding:10px 18px;
+
+    border:none;
+
+    border-radius:20px;
+
+    background:white;
+
+    box-shadow:0 2px 8px #ddd;
+
+    cursor:pointer;
+}
+
+/* ================= PRODUCTS ================= */
+
+.product-grid{
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(210px,1fr));
+
+    gap:20px;
+}
+
+.product{
+    background:white;
+
+    border-radius:15px;
+
+    overflow:hidden;
+
+    box-shadow:0 3px 15px #ddd;
+
+    position:relative;
+
+    transition:.3s;
+}
+
+.product:hover{
+    transform:translateY(-5px);
+}
+
+.product img{
+    width:100%;
+    height:230px;
+
+    object-fit:cover;
+
+    cursor:pointer;
+}
+
+.product-info{
+    padding:15px;
+}
+
+.product-info h3{
+    margin-bottom:8px;
+}
+
+.price{
+    color:#e74c3c;
+
+    font-size:18px;
+
+    font-weight:bold;
+}
+
+.heart{
+    position:absolute;
+
+    right:12px;
+    top:12px;
+
+    width:38px;
+    height:38px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:white;
+
+    font-size:20px;
+
+    cursor:pointer;
+
+    z-index:2;
+}
+
+.heart.liked{
+    color:red;
+}
+
+/* ================= DETAILS ================= */
+
+.details{
+    max-width:1100px;
+
+    margin:auto;
+
+    background:white;
+
+    padding:25px;
+
+    border-radius:15px;
+
+    box-shadow:0 3px 20px #ddd;
+}
+
+.details-grid{
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:30px;
+}
+
+.details-main-image{
+    width:100%;
+
+    height:450px;
+
+    object-fit:contain;
+
+    border-radius:12px;
+}
+
+.detail-buttons{
+    display:flex;
+
+    gap:10px;
+
+    margin-top:20px;
+}
+
+.detail-buttons button{
+    flex:1;
+
+    padding:13px;
+
+    border:none;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    font-size:16px;
+}
+
+.cart-btn{
+    background:#48dbfb;
+}
+
+.buy-btn{
+    background:#ff9f43;
+
+    color:white;
+}
+
+/* ================= CART ================= */
+
+.cart-card{
+    background:white;
+
+    padding:20px;
+
+    margin:15px auto;
+
+    max-width:900px;
+
+    border-radius:15px;
+
+    box-shadow:0 3px 15px #ddd;
+}
+
+.cart-grid{
+    display:grid;
+
+    grid-template-columns:180px 1fr;
+
+    gap:20px;
+
+    align-items:center;
+}
+
+.cart-grid img{
+    width:180px;
+    height:180px;
+
+    object-fit:cover;
+
+    border-radius:10px;
+}
+
+/* ================= CUSTOMISATION ================= */
+
+.custom-form{
+    max-width:750px;
+
+    margin:auto;
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:15px;
+
+    box-shadow:0 3px 20px #ddd;
+}
+
+.custom-form h2{
+    margin-bottom:20px;
+}
+
+.custom-form h3{
+    margin-top:20px;
+    margin-bottom:10px;
+}
+
+.custom-form input,
+.custom-form textarea,
+.custom-form select{
+    width:100%;
+
+    padding:12px;
+
+    margin:8px 0;
+
+    border:1px solid #ccc;
+
+    border-radius:7px;
+
+    outline:none;
+}
+
+.summary{
+    background:#f1f2f6;
+
+    padding:15px;
+
+    border-radius:10px;
+
+    margin-bottom:20px;
+}
+
+/* ================= PAYMENT ================= */
+
+.payment-options{
+    display:flex;
+
+    gap:15px;
+
+    flex-wrap:wrap;
+
+    margin:15px 0;
+}
+
+.payment-options label{
+    background:#eee;
+
+    padding:10px 15px;
+
+    border-radius:20px;
+
+    cursor:pointer;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    text-align:center;
+
+    padding:25px;
+
+    margin-top:40px;
+
+    background:#222;
+
+    color:white;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:750px){
+
+    header{
+        flex-wrap:wrap;
+    }
+
+    .logo{
+        width:100%;
+        text-align:center;
+    }
+
+    .search-box{
+        width:100%;
+        max-width:none;
+    }
+
+    .nav{
+        width:100%;
+        justify-content:center;
+    }
+
+    .details-grid{
+        grid-template-columns:1fr;
+    }
+
+    .cart-grid{
+        grid-template-columns:1fr;
+    }
+
+    .cart-grid img{
+        width:100%;
+        height:220px;
+    }
+
+    .detail-buttons{
+        flex-direction:column;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+    <div class="logo">
+        🎁 Happiness Handmade
+    </div>
+
+    <div class="search-box" id="searchBox">
+
+        <input
+            id="searchInput"
+            type="text"
+            placeholder="Search products..."
+        >
+
+        <button onclick="searchProducts()">
+            🔍
+        </button>
+
+    </div>
+
+    <div class="nav">
+
+        <button onclick="showPage('home')">
+            🏠 Home
+        </button>
+
+        <button onclick="showPage('cart')">
+            🛒 Cart
+            (<span id="cartCount">0</span>)
+        </button>
+
+        <button
+            id="loginButton"
+            onclick="showPage('login')"
+        >
+            🔐 Login
+        </button>
+
+        <!-- PROFILE -->
+
+        <div
+            class="profile-container"
+            id="profileContainer"
+        >
+
+            <div
+                class="profile-circle"
+                id="profileCircle"
+                onclick="toggleProfile()"
+            >
+                D
+            </div>
+
+            <div
+                class="profile-menu"
+                id="profileMenu"
+            >
+
+                <div class="profile-header">
+
+                    <div
+                        class="profile-big-circle"
+                        id="profileBigCircle"
+                    >
+                        D
+                    </div>
+
+                    <div>
+
+                        <div
+                            class="profile-name"
+                            id="profileName"
+                        >
+                            Divya
+                        </div>
+
+                        <div
+                            class="profile-email"
+                            id="profileEmail"
+                        >
+                            example@gmail.com
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div
+                    class="profile-item"
+                    onclick="showProfile()"
+                >
+                    👤 My Profile
+                </div>
+
+                <div
+                    class="profile-item"
+                    onclick="editProfile()"
+                >
+                    ✏️ Edit Profile
+                </div>
+
+                <div
+                    class="profile-item logout"
+                    onclick="logout()"
+                >
+                    🚪 Logout
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- ================= SIGN IN ================= -->
+
+<section
+    id="signin"
+    class="page"
+>
+
+    <div class="auth">
+
+        <h2>
+            ✨ Create Account
+        </h2>
+
+        <input
+            id="signupName"
+            placeholder="Full Name"
+        >
+
+        <input
+            id="signupEmail"
+            placeholder="Email ID"
+        >
+
+        <input
+            id="signupPassword"
+            type="password"
+            placeholder="Password"
+        >
+
+        <p
+            id="signupError"
+            class="error"
+        ></p>
+
+        <button
+            class="main-btn"
+            onclick="signup()"
+        >
+            Sign In
+        </button>
+
+        <p style="text-align:center;margin-top:15px">
+
+            Already have an account?
+
+            <a
+                href="#"
+                onclick="showPage('login')"
+            >
+                Login
+            </a>
+
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= LOGIN ================= -->
+
+<section
+    id="login"
+    class="page"
+>
+
+    <div class="auth">
+
+        <h2>
+            🔐 Login
+        </h2>
+
+        <input
+            id="loginEmail"
+            placeholder="Email ID"
+        >
+
+        <input
+            id="loginPassword"
+            type="password"
+            placeholder="Password"
+        >
+
+        <p
+            id="loginError"
+            class="error"
+        ></p>
+
+        <button
+            class="main-btn"
+            onclick="login()"
+        >
+            Login
+        </button>
+
+        <p style="text-align:center;margin-top:15px">
+
+            New user?
+
+            <a
+                href="#"
+                onclick="showPage('signin')"
+            >
+                Create Account
+            </a>
+
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= HOME ================= -->
+
+<section
+    id="home"
+    class="page"
+>
+
+    <h1>
+        🌈 Handmade Designs
+    </h1>
+
+    <p style="margin-top:8px">
+        Beautiful handmade products for you.
+    </p>
+
+    <div class="categories">
+
+        <button onclick="filterPrice(500)">
+            Under ₹500
+        </button>
+
+        <button onclick="filterPrice(1000)">
+            Under ₹1000
+        </button>
+
+        <button onclick="filterPrice(2000)">
+            Under ₹2000
+        </button>
+
+        <button onclick="filterPrice(3000)">
+            Under ₹3000
+        </button>
+
+        <button onclick="renderProducts(products)">
+            All Products
+        </button>
+
+    </div>
+
+    <div
+        id="productGrid"
+        class="product-grid"
+    ></div>
+
+</section>
+
+
+<!-- ================= PRODUCT DETAILS ================= -->
+
+<section
+    id="productDetails"
+    class="page"
+>
+
+    <button
+        class="back-btn"
+        onclick="goHome()"
+    >
+        ← Previous Page
+    </button>
+
+    <div class="details">
+
+        <div class="details-grid">
+
+            <div>
+
+                <img
+                    id="detailImage"
+                    class="details-main-image"
+                >
+
+            </div>
+
+            <div>
+
+                <h1 id="detailName"></h1>
+
+                <br>
+
+                <h2
+                    id="detailPrice"
+                    class="price"
+                ></h2>
+
+                <p
+                    id="detailCategory"
+                    style="margin-top:15px"
+                ></p>
+
+                <div class="detail-buttons">
+
+                    <button
+                        class="cart-btn"
+                        onclick="addCurrentToCart()"
+                    >
+                        🛒 Add to Cart
+                    </button>
+
+                    <button
+                        class="buy-btn"
+                        onclick="buyCurrent()"
+                    >
+                        ⚡ Buy Now
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <h2 style="margin:30px 0 15px">
+            ✨ Related Products
+        </h2>
+
+        <div
+            id="relatedProducts"
+            class="product-grid"
+        ></div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CART ================= -->
+
+<section
+    id="cart"
+    class="page"
+>
+
+    <button
+        class="back-btn"
+        onclick="goHome()"
+    >
+        ← Previous Page
+    </button>
+
+    <h1>
+        🛒 My Cart
+    </h1>
+
+    <div
+        id="cartItems"
+        style="margin-top:20px"
+    ></div>
+
+</section>
+
+
+<!-- ================= CUSTOMISATION ================= -->
+
+<section
+    id="customisation"
+    class="page"
+>
+
+    <button
+        class="back-btn"
+        onclick="showPage('productDetails')"
+    >
+        ← Previous Page
+    </button>
+
+    <div class="custom-form">
+
+        <h2>
+            🎨 Customise Your Product
+        </h2>
+
+        <div class="summary">
+
+            <b>Product:</b>
+
+            <span id="customProduct"></span>
+
+            <br><br>
+
+            <b>Price:</b>
+
+            ₹<span id="customPrice"></span>
+
+        </div>
+
+        <h3>
+            👤 Customer Details
+        </h3>
+
+        <input
+            id="customerName"
+            placeholder="Full Name"
+        >
+
+        <input
+            id="customerPhone"
+            placeholder="Mobile Number"
+        >
+
+        <input
+            id="customerEmail"
+            placeholder="Email ID"
+        >
+
+        <textarea
+            id="customerAddress"
+            rows="4"
+            placeholder="Delivery Address"
+        ></textarea>
+
+        <h3>
+            🎨 Customisation Details
+        </h3>
+
+        <select id="customType">
+
+            <option>
+                Pencil Carving
+            </option>
+
+            <option>
+                Embroidery
+            </option>
+
+            <option>
+                Crochet
+            </option>
+
+        </select>
+
+        <input
+            id="customText"
+            placeholder="Name / Text to customise"
+        >
+
+        <input
+            id="customDesign"
+            placeholder="Describe your required design"
+        >
+
+        <select id="customColor">
+
+            <option>Red</option>
+            <option>Blue</option>
+            <option>Green</option>
+            <option>Yellow</option>
+            <option>Pink</option>
+            <option>Orange</option>
+            <option>Black</option>
+            <option>White</option>
+            <option>Multicolour</option>
+
+        </select>
+
+        <textarea
+            id="customNote"
+            rows="4"
+            placeholder="Additional instructions..."
+        ></textarea>
+
+        <button
+            class="main-btn"
+            onclick="continuePayment()"
+        >
+            Continue to Payment →
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ================= PAYMENT ================= -->
+
+<section
+    id="payment"
+    class="page"
+>
+
+    <button
+        class="back-btn"
+        onclick="showPage('customisation')"
+    >
+        ← Previous Page
+    </button>
+
+    <div class="custom-form">
+
+        <h2>
+            💳 Payment
+        </h2>
+
+        <div class="summary">
+
+            <b>Product:</b>
+
+            <span id="paymentProduct"></span>
+
+            <br><br>
+
+            <b>Amount:</b>
+
+            ₹<span id="paymentAmount"></span>
+
+        </div>
+
+        <h3>
+            Select Payment Method
+        </h3>
+
+        <div class="payment-options">
+
+            <label>
+                <input
+                    type="radio"
+                    name="payment"
+                    value="UPI"
+                >
+                UPI
+            </label>
+
+            <label>
+                <input
+                    type="radio"
+                    name="payment"
+                    value="Card"
+                >
+                Card
+            </label>
+
+            <label>
+                <input
+                    type="radio"
+                    name="payment"
+                    value="COD"
+                >
+                Cash on Delivery
+            </label>
+
+        </div>
+
+        <input
+            id="paymentDetails"
+            placeholder="UPI ID / Card Details"
+        >
+
+        <button
+            class="main-btn"
+            onclick="placeOrder()"
+        >
+            Place Order
+        </button>
+
+        <p
+            id="paymentMessage"
+            style="text-align:center;margin-top:15px"
+        ></p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= PROFILE ================= -->
+
+<section
+    id="profile"
+    class="page"
+>
+
+    <button
+        class="back-btn"
+        onclick="goHome()"
+    >
+        ← Previous Page
+    </button>
+
+    <div class="custom-form">
+
+        <h2>
+            👤 My Profile
+        </h2>
+
+        <div style="text-align:center;margin:25px">
+
+            <div
+                class="profile-big-circle"
+                id="profilePageCircle"
+                style="
+                margin:auto;
+                width:90px;
+                height:90px;
+                font-size:40px;
+                "
+            >
+                D
+            </div>
+
+        </div>
+
+        <h3>
+            Name
+        </h3>
+
+        <p id="profilePageName">
+            Divya
+        </p>
+
+        <h3>
+            Email
+        </h3>
+
+        <p id="profilePageEmail">
+            example@gmail.com
+        </p>
+
+        <button
+            class="main-btn"
+            onclick="editProfile()"
+        >
+            ✏️ Edit Profile
+        </button>
+
+        <button
+            class="main-btn"
+            style="background:#e74c3c"
+            onclick="logout()"
+        >
+            🚪 Logout
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ================= EDIT PROFILE ================= -->
+
+<section
+    id="editProfile"
+    class="page"
+>
+
+    <button
+        class="back-btn"
+        onclick="showProfile()"
+    >
+        ← Previous Page
+    </button>
+
+    <div class="auth">
+
+        <h2>
+            ✏️ Edit Profile
+        </h2>
+
+        <input
+            id="editName"
+            placeholder="Name"
+        >
+
+        <input
+            id="editEmail"
+            placeholder="Email"
+        >
+
+        <p
+            id="editError"
+            class="error"
+        ></p>
+
+        <button
+            class="main-btn"
+            onclick="saveProfile()"
+        >
+            💾 Save Changes
+        </button>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    © 2026 Happiness Handmade
+
+    <br>
+
+    Handmade With ❤️
+
+</footer>
+
+
+<script>
+
+/* ================= PRODUCTS ================= */
+
+const products = [
+
+{
+name:"Pencil Carving Art",
+category:"pencil",
+price:399,
+image:"https://5.imimg.com/data5/SELLER/Default/2020/8/YO/XD/JD/107498554/pencil-carving.jpg"
+},
+
+{
+name:"Custom Pencil Sculpture",
+category:"pencil",
+price:450,
+image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7sY_VMPTgopKMsEJztcvF4epHkuw8MDtQErBtlX82Ng&s=10"
+},
+
+{
+name:"Mini Pencil Carving",
+category:"pencil",
+price:299,
+image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRasR0KHGr4Rrn2Er-owQdqkpxExEOCd37qmOj2tgUX1g&s=10"
+},
+
+{
+name:"Name Pencil Carving",
+category:"pencil",
+price:499,
+image:"https://bbdgifts.com/cdn/shop/products/InShot_20230125_105055636.jpg?v=1741972140"
+},
+
+{
+name:"Handmade Embroidery",
+category:"embroidery",
+price:399,
+image:"https://www.knotyourtype.in/cdn/shop/files/Untitled_design_8.jpg?v=1734433706"
+},
+
+{
+name:"Floral Embroidery",
+category:"embroidery",
+price:450,
+image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTa3LtkXycI4MBmsSwGjhLbI-iVm3GwShfRNz-GD4KTwVtPiEfx5TWOOE&s=10"
+},
+
+{
+name:"Custom Embroidery",
+category:"embroidery",
+price:499,
+image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTG9FNIAhDt_lwvAwgpDx-aby7-UQyee1iKyYWk81MsYfqlz0sqApZfNF0&s=10"
+},
+
+{
+name:"Crochet Hat",
+category:"crochet",
+price:399,
+image:"https://www.hanjancrochet.com/wp-content/uploads/2025/09/quick-crochet-hat-pattern.jpg"
+},
+
+{
+name:"Crochet Snowman",
+category:"crochet",
+price:450,
+image:"https://www.crochet365knittoo.com/wp-content/uploads/2025/10/Snowman-Hats-2.webp"
+},
+
+{
+name:"Crochet Daisy Hat",
+category:"crochet",
+price:399,
+image:"https://crochet-patterns-free.com/wp-content/uploads/daisy-crochet-bucket-hat-crochet-pattern-free-lisaauch-crochet-1.png"
+},
+
+{
+name:"Crochet Mobile Cover",
+category:"crochet",
+price:299,
+image:"https://fashionous.in/cdn/shop/products/Muticolor_Crochet_Case_Handmade_Mobile_Cover-CMP2-1.jpg?v=1571439174"
+},
+
+{
+name:"Crochet Hair Band",
+category:"crochet",
+price:199,
+image:"https://rukmini1.flixcart.com/image/1500/1500/xif0q/hair-accessory/h/q/w/handmade-crochet-rose-hair-rubber-band-pink-red-1-rose-rubber-original-imahmy76b3dqqfgy.jpeg?q=70"
+},
+
+{
+name:"Crochet Toy",
+category:"crochet",
+price:450,
+image:"https://www.zwende.com/cdn/shop/products/Lovecrochetverymuch_crochettoys_Octopus_Src-4..jpg?v=1663683858&width=1080"
+}
+
+];
+
+
+/* ================= VARIABLES ================= */
+
+let cart=[];
+
+let currentProduct=null;
+
+
+/* ================= PAGE ================= */
+
+function showPage(page){
+
+    document
+    .querySelectorAll(".page")
+    .forEach(p=>{
+        p.classList.remove("active");
+    });
+
+    document
+    .getElementById(page)
+    .classList.add("active");
+
+    const search=
+    document.getElementById("searchBox");
+
+    if(page==="home"){
+        search.style.display="flex";
+        renderProducts(products);
+    }
+    else{
+        search.style.display="none";
+    }
+
+    if(page==="cart"){
+        renderCart();
+    }
+
+    if(page==="profile"){
+        loadProfilePage();
+    }
+}
+
+
+/* ================= SIGNUP ================= */
+
+function signup(){
+
+    const name=
+    document.getElementById("signupName").value.trim();
+
+    const email=
+    document.getElementById("signupEmail").value.trim();
+
+    const password=
+    document.getElementById("signupPassword").value.trim();
+
+    const error=
+    document.getElementById("signupError");
+
+    if(!name || !email || !password){
+
+        error.innerText=
+        "Please fill all fields.";
+
+        return;
+    }
+
+    if(
+        !email.includes("@") ||
+        !email.includes(".")
+    ){
+
+        error.innerText=
+        "Invalid email ID.";
+
+        return;
+    }
+
+    localStorage.setItem("userName",name);
+    localStorage.setItem("userEmail",email);
+    localStorage.setItem("userPassword",password);
+
+    alert("Account created successfully!");
+
+    showPage("login");
+}
+
+
+/* ================= LOGIN ================= */
+
+function login(){
+
+    const email=
+    document.getElementById("loginEmail").value.trim();
+
+    const password=
+    document.getElementById("loginPassword").value.trim();
+
+    const error=
+    document.getElementById("loginError");
+
+    const savedEmail=
+    localStorage.getItem("userEmail");
+
+    const savedPassword=
+    localStorage.getItem("userPassword");
+
+    if(
+        !email.includes("@") ||
+        !email.includes(".")
+    ){
+
+        error.innerText=
+        "Invalid email ID.";
+
+        return;
+    }
+
+    if(
+        email!==savedEmail ||
+        password!==savedPassword
+    ){
+
+        error.innerText=
+        "Invalid email or password.";
+
+        return;
+    }
+
+    localStorage.setItem(
+        "loggedIn",
+        "true"
+    );
+
+    updateProfile();
+
+    alert("Login successful!");
+
+    showPage("home");
+}
+
+
+/* ================= PROFILE UPDATE ================= */
+
+function updateProfile(){
+
+    const name=
+    localStorage.getItem("userName") ||
+    "User";
+
+    const email=
+    localStorage.getItem("userEmail") ||
+    "";
+
+    const letter=
+    name.charAt(0).toUpperCase();
+
+    document
+    .getElementById("profileCircle")
+    .innerText=letter;
+
+    document
+    .getElementById("profileBigCircle")
+    .innerText=letter;
+
+    document
+    .getElementById("profileName")
+    .innerText=name;
+
+    document
+    .getElementById("profileEmail")
+    .innerText=email;
+
+    document
+    .getElementById("loginButton")
+    .style.display="none";
+
+    document
+    .getElementById("profileContainer")
+    .style.display="block";
+}
+
+
+/* ================= PROFILE MENU ================= */
+
+function toggleProfile(){
+
+    document
+    .getElementById("profileMenu")
+    .classList.toggle("show");
+}
+
+
+/* ================= MY PROFILE ================= */
+
+function showProfile(){
+
+    document
+    .getElementById("profileMenu")
+    .classList.remove("show");
+
+    loadProfilePage();
+
+    showPage("profile");
+}
+
+
+/* ================= LOAD PROFILE ================= */
+
+function loadProfilePage(){
+
+    const name=
+    localStorage.getItem("userName") ||
+    "User";
+
+    const email=
+    localStorage.getItem("userEmail") ||
+    "";
+
+    const letter=
+    name.charAt(0).toUpperCase();
+
+    document
+    .getElementById("profilePageCircle")
+    .innerText=letter;
+
+    document
+    .getElementById("profilePageName")
+    .innerText=name;
+
+    document
+    .getElementById("profilePageEmail")
+    .innerText=email;
+}
+
+
+/* ================= EDIT PROFILE ================= */
+
+function editProfile(){
+
+    document
+    .getElementById("profileMenu")
+    .classList.remove("show");
+
+    document
+    .getElementById("editName")
+    .value=
+    localStorage.getItem("userName") || "";
+
+    document
+    .getElementById("editEmail")
+    .value=
+    localStorage.getItem("userEmail") || "";
+
+    showPage("editProfile");
+}
+
+
+/* ================= SAVE PROFILE ================= */
+
+function saveProfile(){
+
+    const name=
+    document.getElementById("editName").value.trim();
+
+    const email=
+    document.getElementById("editEmail").value.trim();
+
+    const error=
+    document.getElementById("editError");
+
+    if(!name || !email){
+
+        error.innerText=
+        "Please fill all fields.";
+
+        return;
+    }
+
+    if(
+        !email.includes("@") ||
+        !email.includes(".")
+    ){
+
+        error.innerText=
+        "Invalid email.";
+
+        return;
+    }
+
+    localStorage.setItem(
+        "userName",
+        name
+    );
+
+    localStorage.setItem(
+        "userEmail",
+        email
+    );
+
+    updateProfile();
+
+    alert(
+        "Profile updated successfully!"
+    );
+
+    showPage("profile");
+}
+
+
+/* ================= LOGOUT ================= */
+
+function logout(){
+
+    localStorage.setItem(
+        "loggedIn",
+        "false"
+    );
+
+    document
+    .getElementById("profileMenu")
+    .classList.remove("show");
+
+    document
+    .getElementById("profileContainer")
+    .style.display="none";
+
+    document
+    .getElementById("loginButton")
+    .style.display="inline-block";
+
+    alert(
+        "Logged out successfully!"
+    );
+
+    showPage("login");
+}
+
+
+/* ================= PRODUCTS ================= */
+
+function renderProducts(list){
+
+    const grid=
+    document.getElementById("productGrid");
+
+    grid.innerHTML="";
+
+    if(list.length===0){
+
+        grid.innerHTML=
+        "<h2>No products found.</h2>";
+
+        return;
+    }
+
+    list.forEach(product=>{
+
+        const index=
+        products.indexOf(product);
+
+        const card=
+        document.createElement("div");
+
+        card.className="product";
+
+        card.innerHTML=`
+
+            <button
+                class="heart"
+                onclick="toggleWishlist(this,event)"
+            >
+                ♥
+            </button>
+
+            <img
+                src="${product.image}"
+                onclick="openProduct(${index})"
+            >
+
+            <div class="product-info">
+
+                <h3>
+                    ${product.name}
+                </h3>
+
+                <p class="price">
+                    ₹${product.price}
+                </p>
+
+            </div>
+        `;
+
+        grid.appendChild(card);
+    });
+}
+
+
+/* ================= OPEN PRODUCT ================= */
+
+function openProduct(index){
+
+    currentProduct=
+    products[index];
+
+    document
+    .getElementById("detailImage")
+    .src=
+    currentProduct.image;
+
+    document
+    .getElementById("detailName")
+    .innerText=
+    currentProduct.name;
+
+    document
+    .getElementById("detailPrice")
+    .innerText=
+    "₹"+currentProduct.price;
+
+    document
+    .getElementById("detailCategory")
+    .innerText=
+    "Category: "+currentProduct.category;
+
+    showRelated(
+        currentProduct.category
+    );
+
+    showPage("productDetails");
+}
+
+
+/* ================= RELATED ================= */
+
+function showRelated(category){
+
+    const box=
+    document.getElementById("relatedProducts");
+
+    box.innerHTML="";
+
+    products
+    .filter(p=>
+        p.category===category &&
+        p!==currentProduct
+    )
+    .forEach(p=>{
+
+        const div=
+        document.createElement("div");
+
+        div.className="product";
+
+        div.innerHTML=`
+
+            <img
+                src="${p.image}"
+                onclick="
+                openProduct(
+                    ${products.indexOf(p)}
+                )
+                "
+            >
+
+            <div class="product-info">
+
+                <h3>
+                    ${p.name}
+                </h3>
+
+                <p class="price">
+                    ₹${p.price}
+                </p>
+
+            </div>
+        `;
+
+        box.appendChild(div);
+    });
+}
+
+
+/* ================= SEARCH ================= */
+
+function searchProducts(){
+
+    const value=
+    document
+    .getElementById("searchInput")
+    .value
+    .toLowerCase()
+    .trim();
+
+    const result=
+    products.filter(p=>
+        p.name
+        .toLowerCase()
+        .includes(value)
+        ||
+        p.category
+        .toLowerCase()
+        .includes(value)
+    );
+
+    renderProducts(result);
+}
+
+document
+.getElementById("searchInput")
+.addEventListener(
+    "keyup",
+    function(e){
+
+        if(e.key==="Enter"){
+            searchProducts();
+        }
+
+    }
+);
+
+
+/* ================= PRICE FILTER ================= */
+
+function filterPrice(max){
+
+    renderProducts(
+        products.filter(
+            p=>p.price<=max
+        )
+    );
+}
+
+
+/* ================= WISHLIST ================= */
+
+function toggleWishlist(button,event){
+
+    event.stopPropagation();
+
+    button.classList.toggle("liked");
+}
+
+
+/* ================= CART ================= */
+
+function addCurrentToCart(){
+
+    if(!currentProduct)
+        return;
+
+    cart.push(currentProduct);
+
+    updateCart();
+
+    alert(
+        "Product added to cart!"
+    );
+
+    startCustomisation(
+        currentProduct
+    );
+}
+
+
+function buyCurrent(){
+
+    startCustomisation(
+        currentProduct
+    );
+}
+
+
+function updateCart(){
+
+    document
+    .getElementById("cartCount")
+    .innerText=
+    cart.length;
+}
+
+
+function renderCart(){
+
+    const box=
+    document.getElementById("cartItems");
+
+    box.innerHTML="";
+
+    if(cart.length===0){
+
+        box.innerHTML=
+        "<h2>Your cart is empty 🛒</h2>";
+
+        return;
+    }
+
+    cart.forEach((product,index)=>{
+
+        const div=
+        document.createElement("div");
+
+        div.className="cart-card";
+
+        div.innerHTML=`
+
+            <div class="cart-grid">
+
+                <img src="${product.image}">
+
+                <div>
+
+                    <h2>
+                        ${product.name}
+                    </h2>
+
+                    <br>
+
+                    <h3 class="price">
+                        ₹${product.price}
+                    </h3>
+
+                    <button
+                        class="main-btn"
+                        onclick="
+                        startCustomisation(
+                            cart[${index}]
+                        )
+                        "
+                    >
+                        🎨 Customise & Continue
+                    </button>
+
+                    <button
+                        class="back-btn"
+                        onclick="
+                        removeCart(${index})
+                        "
+                    >
+                        Remove
+                    </button>
+
+                </div>
+
+            </div>
+        `;
+
+        box.appendChild(div);
+    });
+}
+
+
+function removeCart(index){
+
+    cart.splice(index,1);
+
+    updateCart();
+
+    renderCart();
+}
+
+
+/* ================= CUSTOMISATION ================= */
+
+function startCustomisation(product){
+
+    currentProduct=product;
+
+    document
+    .getElementById("customProduct")
+    .innerText=
+    product.name;
+
+    document
+    .getElementById("customPrice")
+    .innerText=
+    product.price;
+
+    if(product.category==="pencil"){
+
+        document
+        .getElementById("customType")
+        .value=
+        "Pencil Carving";
+    }
+
+    else if(product.category==="embroidery"){
+
+        document
+        .getElementById("customType")
+        .value=
+        "Embroidery";
+    }
+
+    else{
+
+        document
+        .getElementById("customType")
+        .value=
+        "Crochet";
+    }
+
+    showPage("customisation");
+}
+
+
+/* ================= PAYMENT ================= */
+
+function continuePayment(){
+
+    const name=
+    document
+    .getElementById("customerName")
+    .value.trim();
+
+    const phone=
+    document
+    .getElementById("customerPhone")
+    .value.trim();
+
+    const email=
+    document
+    .getElementById("customerEmail")
+    .value.trim();
+
+    const address=
+    document
+    .getElementById("customerAddress")
+    .value.trim();
+
+    if(!name || !phone || !email || !address){
+
+        alert(
+            "Please fill all customer details."
+        );
+
+        return;
+    }
+
+    if(
+        !email.includes("@") ||
+        !email.includes(".")
+    ){
+
+        alert(
+            "Please enter a valid email."
+        );
+
+        return;
+    }
+
+    document
+    .getElementById("paymentProduct")
+    .innerText=
+    currentProduct.name;
+
+    document
+    .getElementById("paymentAmount")
+    .innerText=
+    currentProduct.price;
+
+    showPage("payment");
+}
+
+
+function placeOrder(){
+
+    const selected=
+    document.querySelector(
+        'input[name="payment"]:checked'
+    );
+
+    if(!selected){
+
+        alert(
+            "Please select a payment method."
+        );
+
+        return;
+    }
+
+    document
+    .getElementById("paymentMessage")
+    .innerHTML=`
+
+        🎉 <b>
+        Order placed successfully!
+        </b>
+
+        <br><br>
+
+        Your customised
+        <b>
+        ${currentProduct.name}
+        </b>
+
+        has been placed successfully. ❤️
+
+    `;
+
+    cart=
+    cart.filter(
+        item=>item!==currentProduct
+    );
+
+    updateCart();
+}
+
+
+/* ================= HOME ================= */
+
+function goHome(){
+
+    showPage("home");
+}
+
+
+/* ================= PAGE LOAD ================= */
+
+window.onload=function(){
+
+    const loggedIn=
+    localStorage.getItem("loggedIn");
+
+    if(loggedIn==="true"){
+
+        updateProfile();
+
+        showPage("home");
+
+    }
+    else{
+
+        showPage("signin");
+    }
+};
+
+</script>
+
+</body>
+</html>
